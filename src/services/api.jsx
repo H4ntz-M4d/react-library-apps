@@ -1,10 +1,10 @@
 // API Book
 const apiBase = "http://localhost:3000"
 
-export const getBuku = async () => {
-    const res = await fetch(`${apiBase}/api/buku`)
-    return res.json()
-}
+export const getBuku = async (page = 1, limit = 5) => {
+    const res = await fetch(`${apiBase}/api/buku?page=${page}&limit=${limit}`);
+    return res.json();
+};
 
 export const addBuku = async (data) => {
     const res = await fetch(`${apiBase}/api/add-buku`, {
