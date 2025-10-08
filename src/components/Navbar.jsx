@@ -101,6 +101,9 @@ export const Navbar = () => {
           <Link to="/notes" className="text-sm/6 font-semibold text-gray-500">
             Notes
           </Link>
+          <Link to="/category" className="text-sm/6 font-semibold text-gray-500">
+            Category
+          </Link>
           <Popover className="relative">
             <PopoverButton className="flex items-center gap-x-1 text-sm/6 font-semibold text-gray-500">
               Product
@@ -156,9 +159,6 @@ export const Navbar = () => {
               </div>
             </PopoverPanel>
           </Popover>
-          <a href="#" className="text-sm/6 font-semibold text-gray-500">
-            Company
-          </a>
         </PopoverGroup>
         <div className="hidden lg:flex lg:flex-1 lg:justify-end">
           <a href="#" className="text-sm/6 font-semibold text-gray-500">
