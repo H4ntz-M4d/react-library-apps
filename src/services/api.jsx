@@ -46,7 +46,37 @@ export const deleteBuku = async (id_buku) => {
 
 // API Category
 
-export const getKategori = async () => {
-    const res = await fetch(`${apiBase}/api/kategori`)
+export const getKategori = async (page = 1, limit = 5) => {
+    const res = await fetch(`${apiBase}/api/kategori?page=${page}&limit=${limit}`)
+    return res.json()
+}
+
+export const addKategori = async (data) => {
+    const res = await fetch(`${apiBase}/api/add-kategori`, {
+        method: "POST",
+        headers: {"Content-type": "application/json"},
+        body: JSON.stringify(data)
+    })
+
+    return res.json()
+}
+
+export const updateKategori = async (data) => {
+    const res = await fetch(`${apiBase}/api/update-kategori`, {
+        method: "PUT",
+        headers: {"Content-type": "application/json"},
+        body: JSON.stringify(data)
+    })
+
+    return res.json()
+}
+
+export const deleteKategori = async (id_kategori) => {
+    const res = await fetch(`${apiBase}/api/delete-kategori`, {
+        method: "DELETE",
+        headers: {"Content-type": "application/json"},
+        body: JSON.stringify({id_kategori})
+    })
+
     return res.json()
 }

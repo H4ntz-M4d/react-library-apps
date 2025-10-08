@@ -5,7 +5,7 @@ import {
   DialogTitle,
 } from "@headlessui/react";
 import useStoreBook from "../../hooks/hooks-book/useStoreBook";
-import { useCategorys } from "../../hooks/hooks-book/useKategori";
+import { useCategory } from "../../hooks/hooks-category/useCategory";
 import { useBooksContext } from "../../utils/BookContext";
 import useUpdateBook from "../../hooks/hooks-book/useUpdateBook";
 
@@ -17,7 +17,7 @@ const BookForm = ({
   setFormData,
 }) => {
   const { fetchBook } = useBooksContext();
-  const { kategori } = useCategorys();
+  const { kategori } = useCategory();
   const { loading, error, createBook } = useStoreBook();
   const { editBook } = useUpdateBook();
 
@@ -28,7 +28,6 @@ const BookForm = ({
     });
   };
 
-  console.log(isFormData)
 
   const handleSubmit = async (e) => {
     e.preventDefault();
